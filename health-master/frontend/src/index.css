@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Poppins', system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900;
+  min-height: 100vh;
+}
+
+:is(input, textarea, select) {
+  @apply text-slate-900;
+  color: #000 !important;
+}
+
+:is(input, textarea)::placeholder {
+  @apply text-slate-500;
+}
+
+:root.dark :is(input, textarea, select) {
+  @apply text-white;
+  color: #fff !important;
+}
+
+:is(input:disabled, textarea:disabled, select:disabled) {
+  @apply text-white;
+  color: #fff !important;
+}
+
+/* Dark mode support for body */
+:root.dark body {
+  @apply bg-slate-900 text-white;
+}
+
+/* Custom Scrollbar for a cleaner look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full;
+}
+:root.dark ::-webkit-scrollbar-thumb {
+  @apply bg-slate-700;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
+:root.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-600;
+}
